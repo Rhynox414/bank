@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>🏦 Bank Management System</h1>
+                <p class="subtitle">Secure Banking Portal</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginUsername">Username / Email</label>
+                        <input type="text" id="loginUsername" placeholder="Enter username or email" required>
+                        <span class="error-message" id="loginError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="rememberMe">
+                            Remember me
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login</button>
+                    
+                    <div class="auth-links">
+                        <a href="#" id="showRegister">Create Account</a>
+                        <a href="#" id="showForgotPassword">Forgot Password?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div id="registerPage" class="page" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Create Account</h1>
+                <p class="subtitle">Register as a new customer</p>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regFullName">Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Enter full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter email address" required>
+                        <span class="error-message" id="registerError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create password" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirm password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number</label>
+                        <input type="tel" id="regPhone" placeholder="Enter phone number" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    
+                    <div class="auth-links">
+                        <a href="#" id="backToLogin">Back to Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Page -->
+    <div id="forgotPasswordPage" class="page" style="display: none;">
+        <div class="auth-container">
+            <div class="auth-card">
+                <h1>Reset Password</h1>
+                <p class="subtitle">Enter your email to reset password</p>
+                
+                <form id="forgotPasswordForm">
+                    <div class="form-group">
+                        <label for="resetEmail">Email</label>
+                        <input type="email" id="resetEmail" placeholder="Enter your email" required>
+                        <span class="error-message" id="resetError"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                    
+                    <div class="auth-links">
+                        <a href="#" id="backToLoginFromForgot">Back to Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard -->
+    <div id="customerDashboard" class="page" style="display: none;">
+        <nav class="top-nav">
+            <div class="nav-content">
+                <h2>🏦 Bank Management System</h2>
+                <div class="nav-user">
+                    <span id="customerUserName">Customer</span>
+                    <button class="btn btn-secondary btn-sm" id="customerLogout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="customer-dashboard">Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-account">Account Management</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-transactions">Transactions</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-transfer">Fund Transfer</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-bills">Bill Payments</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-loans">Loans</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-locator">ATM & Branches</a></li>
+                    <li><a href="#" class="nav-link" data-page="customer-support">Support</a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <!-- Customer Dashboard View -->
+                <section id="customer-dashboard" class="content-section">
+                    <div class="welcome-section">
+                        <h2 id="customerGreeting">Hello, <span id="customerNameGreeting">Customer</span>!</h2>
+                        <p id="customerLastLogin">Welcome back, your last login was recently.</p>
+                    </div>
+                    
+                    <div class="account-overview">
+                        <div class="account-card">
+                            <div class="account-label">Available Balance</div>
+                            <div class="account-number" id="customerAccountNumber">Account # -</div>
+                            <div class="account-value" id="customerBalance">₹0.00</div>
+                            <button class="btn btn-white" onclick="navigateTo('customer-transfer')">Send Money</button>
+                        </div>
+                        <div class="dashboard-card" style="background: var(--gradient-purple); color: white;">
+                            <h3 style="color: white; border: none;">New Message</h3>
+                            <p style="color: rgba(255,255,255,0.9); margin-bottom: 16px;">You have new notifications</p>
+                            <button class="btn btn-white" onclick="navigateTo('customer-support')">View Messages</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>Recent Transactions</h3>
+                            <div id="recentTransactions" class="transactions-list">
+                                <p class="no-data">No recent transactions</p>
+                            </div>
+                            <button class="btn btn-primary" style="margin-top: 16px; width: 100%;" onclick="navigateTo('customer-transactions')">View All</button>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>Quick Actions</h3>
+                            <div class="quick-actions">
+                                <button class="btn btn-primary" onclick="navigateTo('customer-transfer')">Transfer Funds</button>
+                                <button class="btn btn-primary" onclick="navigateTo('customer-bills')">Pay Bills</button>
+                                <button class="btn btn-secondary" onclick="navigateTo('customer-transactions')">View Statements</button>
+                                <button class="btn btn-secondary" onclick="navigateTo('customer-loans')">Apply for Loan</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Notifications</h3>
+                        <div id="customerNotifications" class="notifications-list">
+                            <p class="no-data">No new notifications</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Account Management -->
+                <section id="customer-account" class="content-section" style="display: none;">
+                    <h2>Account Management</h2>
+                    
+                    <div class="form-card">
+                        <h3>Personal Information</h3>
+                        <div style="background: var(--bg-primary); padding: 12px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid var(--accent-purple);">
+                            <p style="color: var(--text-secondary); margin: 0; font-size: 0.9rem;">
+                                <strong>ℹ️ Note:</strong> Personal information is read-only. Please contact the bank administrator to update your details.
+                            </p>
+                        </div>
+                        <form id="updatePersonalInfoForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerName">Full Name</label>
+                                    <input type="text" id="customerName" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerEmail">Email</label>
+                                    <input type="email" id="customerEmail" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerPhone">Phone</label>
+                                    <input type="tel" id="customerPhone" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerAddress">Address</label>
+                                    <input type="text" id="customerAddress" readonly style="background: var(--bg-primary); cursor: not-allowed;">
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="form-card">
+                        <h3>Account Details</h3>
+                        <div class="info-display">
+                            <div class="info-item">
+                                <span class="info-label">Account Number:</span>
+                                <span class="info-value" id="displayAccountNumber">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Account Type:</span>
+                                <span class="info-value" id="displayAccountType">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">IFSC Code:</span>
+                                <span class="info-value" id="displayIFSC">-</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Branch:</span>
+                                <span class="info-value" id="displayBranch">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transactions -->
+                <section id="customer-transactions" class="content-section" style="display: none;">
+                    <h2>Transaction History</h2>
+                    
+                    <div class="filters-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transactionTypeFilter">Type</label>
+                                <select id="transactionTypeFilter">
+                                    <option value="all">All</option>
+                                    <option value="deposit">Deposit</option>
+                                    <option value="withdrawal">Withdrawal</option>
+                                    <option value="transfer">Transfer</option>
+                                    <option value="bill">Bill Payment</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transactionDateFrom">From Date</label>
+                                <input type="date" id="transactionDateFrom">
+                            </div>
+                            <div class="form-group">
+                                <label for="transactionDateTo">To Date</label>
+                                <input type="date" id="transactionDateTo">
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-primary" id="filterTransactions">Filter</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="transactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTableBody">
+                                <tr>
+                                    <td colspan="5" class="no-data">No transactions found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <button class="btn btn-secondary" id="downloadStatement">Download Statement</button>
+                </section>
+
+                <!-- Fund Transfer -->
+                <section id="customer-transfer" class="content-section" style="display: none;">
+                    <h2>Fund Transfer</h2>
+                    
+                    <div class="form-card">
+                        <form id="transferForm">
+                            <div class="form-group">
+                                <label for="transferToAccount">Recipient Account Number</label>
+                                <input type="text" id="transferToAccount" placeholder="Enter account number" required>
+                                <span class="error-message" id="transferAccountError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferIFSC">IFSC Code</label>
+                                <input type="text" id="transferIFSC" placeholder="Enter IFSC code" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferRecipientName">Recipient Name</label>
+                                <input type="text" id="transferRecipientName" placeholder="Enter recipient name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferAmount">Amount</label>
+                                <input type="number" id="transferAmount" step="0.01" min="0.01" placeholder="Enter amount" required>
+                                <span class="error-message" id="transferAmountError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="transferRemarks">Remarks (Optional)</label>
+                                <input type="text" id="transferRemarks" placeholder="Add remarks">
+                            </div>
+                            
+                            <div class="form-group" id="otpSection" style="display: none;">
+                                <label for="transferOTP">Enter OTP</label>
+                                <input type="text" id="transferOTP" placeholder="Enter 6-digit OTP">
+                                <span class="error-message" id="transferOTPError"></span>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary" id="transferSubmitBtn">Initiate Transfer</button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Bill Payments -->
+                <section id="customer-bills" class="content-section" style="display: none;">
+                    <h2>Bill Payments</h2>
+                    
+                    <div class="form-card">
+                        <form id="billPaymentForm">
+                            <div class="form-group">
+                                <label for="billCategory">Bill Category</label>
+                                <select id="billCategory" required>
+                                    <option value="">Select category</option>
+                                    <option value="electricity">Electricity</option>
+                                    <option value="water">Water</option>
+                                    <option value="phone">Phone/Mobile</option>
+                                    <option value="internet">Internet</option>
+                                    <option value="credit-card">Credit Card</option>
+                                    <option value="loan">Loan Payment</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billProvider">Service Provider</label>
+                                <input type="text" id="billProvider" placeholder="Enter provider name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billAccountNumber">Account/Consumer Number</label>
+                                <input type="text" id="billAccountNumber" placeholder="Enter account number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="billAmount">Amount</label>
+                                <input type="number" id="billAmount" step="0.01" min="0.01" placeholder="Enter bill amount" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Pay Bill</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>Recent Bill Payments</h3>
+                        <div id="recentBills" class="transactions-list">
+                            <p class="no-data">No recent bill payments</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Loans -->
+                <section id="customer-loans" class="content-section" style="display: none;">
+                    <h2>Loan Management</h2>
+                    
+                    <div class="form-card">
+                        <h3>Apply for Loan</h3>
+                        <form id="loanApplicationForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loanType">Loan Type</label>
+                                    <select id="loanType" required>
+                                        <option value="">Select loan type</option>
+                                        <option value="personal">Personal Loan</option>
+                                        <option value="home">Home Loan</option>
+                                        <option value="car">Car Loan</option>
+                                        <option value="education">Education Loan</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loanAmount">Loan Amount</label>
+                                    <input type="number" id="loanAmount" step="1000" min="10000" placeholder="Enter amount" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="loanTenure">Tenure (months)</label>
+                                    <input type="number" id="loanTenure" min="12" max="360" placeholder="Enter tenure" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loanPurpose">Purpose</label>
+                                    <input type="text" id="loanPurpose" placeholder="Loan purpose" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Submit Application</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>My Loans</h3>
+                        <div id="customerLoans" class="loans-list">
+                            <p class="no-data">No active loans</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ATM & Branch Locator -->
+                <section id="customer-locator" class="content-section" style="display: none;">
+                    <h2>ATM & Branch Locator</h2>
+                    
+                    <div class="form-card">
+                        <div class="form-group">
+                            <label for="locatorSearch">Search Location</label>
+                            <input type="text" id="locatorSearch" placeholder="Enter city, area, or postal code">
+                            <button class="btn btn-primary" id="searchLocation">Search</button>
+                        </div>
+                    </div>
+
+                    <div id="locationResults" class="location-results">
+                        <div class="location-card">
+                            <h4>Main Branch</h4>
+                            <p><strong>Address:</strong> 123 Bank Street, Downtown</p>
+                            <p><strong>Phone:</strong> +1-234-567-8900</p>
+                            <p><strong>Hours:</strong> Mon-Fri: 9 AM - 5 PM</p>
+                        </div>
+                        <div class="location-card">
+                            <h4>ATM - Central Plaza</h4>
+                            <p><strong>Address:</strong> Central Plaza, Main Road</p>
+                            <p><strong>Status:</strong> 24/7 Available</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Support -->
+                <section id="customer-support" class="content-section" style="display: none;">
+                    <h2>Customer Support</h2>
+                    
+                    <div class="support-section">
+                        <div class="dashboard-card">
+                            <h3>Contact Us</h3>
+                            <div class="contact-info">
+                                <p><strong>Phone:</strong> 1800-123-4567</p>
+                                <p><strong>Email:</strong> support@bank.com</p>
+                                <p><strong>Address:</strong> 123 Bank Street, Downtown</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>Frequently Asked Questions</h3>
+                            <div class="faq-list">
+                                <div class="faq-item">
+                                    <h4>How do I reset my password?</h4>
+                                    <p>Click on "Forgot Password" on the login page and follow the instructions.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <h4>What is the daily transfer limit?</h4>
+                                    <p>The daily transfer limit is ₹1,00,000 for standard accounts.</p>
+                                </div>
+                                <div class="faq-item">
+                                    <h4>How long does a transfer take?</h4>
+                                    <p>Transfers to accounts in the same bank are instant. External transfers may take 1-2 business days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page" style="display: none;">
+        <nav class="top-nav">
+            <div class="nav-content">
+                <h2>🏦 Bank Management System - Admin</h2>
+                <div class="nav-user">
+                    <span id="adminUserName">Admin</span>
+                    <button class="btn btn-secondary btn-sm" id="adminLogout">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <nav class="side-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="admin-dashboard">📊 Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-customers">👥 Customer Management</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-fund-deposit">💵 Fund Deposit</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-fund-withdrawal">💰 Fund Withdrawal</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-transactions">📋 Transaction Monitoring</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-loans">🏦 Loan Management</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-statements">📄 Statement Generation</a></li>
+                    <li><a href="#" class="nav-link" data-page="admin-reports">📊 Reports</a></li>
+                </ul>
+            </nav>
+
+            <main class="main-content">
+                <!-- Admin Dashboard View -->
+                <section id="admin-dashboard" class="content-section">
+                    <h2>Admin Dashboard</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Accounts</div>
+                            <div class="stat-value" id="adminTotalAccounts">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Transactions Today</div>
+                            <div class="stat-value" id="adminTransactionsToday">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pending Loans</div>
+                            <div class="stat-value" id="adminPendingLoans">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Total Deposits</div>
+                            <div class="stat-value" id="adminTotalDeposits">₹0</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid" style="margin-top: 30px;">
+                        <div class="dashboard-card">
+                            <h3>Recent Transactions</h3>
+                            <div id="adminRecentTransactions" class="transactions-list">
+                                <p class="no-data">No recent transactions</p>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <h3>Pending Loan Applications</h3>
+                            <div id="adminPendingLoanList" class="loans-list">
+                                <p class="no-data">No pending loans</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customer Management -->
+                <section id="admin-customers" class="content-section" style="display: none;">
+                    <h2>Customer Management</h2>
+                    
+                    <div class="form-card" style="margin-bottom: 30px;">
+                        <h3>Create New Customer Account</h3>
+                        <form id="adminCreateCustomerForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adminCustomerName">Full Name</label>
+                                    <input type="text" id="adminCustomerName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminCustomerEmail">Email</label>
+                                    <input type="email" id="adminCustomerEmail" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adminCustomerPhone">Phone</label>
+                                    <input type="tel" id="adminCustomerPhone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminCustomerAddress">Address</label>
+                                    <input type="text" id="adminCustomerAddress" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adminCustomerUsername">Username</label>
+                                    <input type="text" id="adminCustomerUsername" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminCustomerPassword">Initial Password</label>
+                                    <input type="password" id="adminCustomerPassword" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Create Account</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container">
+                        <h3>All Customers</h3>
+                        <table id="customersTable">
+                            <thead>
+                                <tr>
+                                    <th>Account #</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No customers found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Edit Customer Details Modal -->
+                    <div class="dashboard-card" style="margin-top: 30px; display: none;" id="editCustomerSection">
+                        <h3>✏️ Edit Customer Information</h3>
+                        <form id="adminEditCustomerForm">
+                            <input type="hidden" id="editCustomerId">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCustomerName">Full Name</label>
+                                    <input type="text" id="editCustomerName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editCustomerEmail">Email</label>
+                                    <input type="email" id="editCustomerEmail" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCustomerPhone">Phone</label>
+                                    <input type="tel" id="editCustomerPhone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editCustomerAddress">Address</label>
+                                    <input type="text" id="editCustomerAddress" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editCustomerUsername">Username</label>
+                                    <input type="text" id="editCustomerUsername" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editAccountStatus">Account Status</label>
+                                    <select id="editAccountStatus" required>
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="suspended">Suspended</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                                <button type="submit" class="btn btn-success">✅ Update Customer</button>
+                                <button type="button" class="btn btn-secondary" onclick="closeEditCustomerSection()">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Admin Fund Deposit -->
+                <section id="admin-fund-deposit" class="content-section" style="display: none;">
+                    <div class="welcome-section">
+                        <h2>Fund Deposit Management</h2>
+                        <p>Process deposits to customer accounts</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>💵 Deposit Funds to Customer Account</h3>
+                        <form id="adminFundDepositForm">
+                            <div class="form-group">
+                                <label for="adminDepositAccount">Customer Account Number</label>
+                                <select id="adminDepositAccount" required>
+                                    <option value="">Select Customer Account</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adminDepositAmount">Amount</label>
+                                    <input type="number" id="adminDepositAmount" step="0.01" min="0.01" placeholder="Enter amount" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminDepositType">Deposit Type</label>
+                                    <select id="adminDepositType" required>
+                                        <option value="cash">Cash Deposit</option>
+                                        <option value="cheque">Cheque Deposit</option>
+                                        <option value="transfer">Bank Transfer</option>
+                                        <option value="adjustment">Balance Adjustment</option>
+                                        <option value="salary">Salary Credit</option>
+                                        <option value="interest">Interest Payment</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adminDepositDescription">Description/Reference</label>
+                                <input type="text" id="adminDepositDescription" placeholder="Enter description or reference number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adminDepositRemarks">Remarks (Optional)</label>
+                                <textarea id="adminDepositRemarks" rows="3" placeholder="Additional notes"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success">✅ Process Deposit</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>Recent Deposits</h3>
+                        <div id="adminRecentDeposits" class="transactions-list">
+                            <p class="no-data">No recent deposits</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Admin Fund Withdrawal -->
+                <section id="admin-fund-withdrawal" class="content-section" style="display: none;">
+                    <div class="welcome-section">
+                        <h2>Fund Withdrawal Management</h2>
+                        <p>Process withdrawals from customer accounts</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>💰 Withdraw Funds from Customer Account</h3>
+                        <form id="adminFundWithdrawalForm">
+                            <div class="form-group">
+                                <label for="adminWithdrawalAccount">Customer Account Number</label>
+                                <select id="adminWithdrawalAccount" required>
+                                    <option value="">Select Customer Account</option>
+                                </select>
+                                <small id="withdrawalBalanceInfo" style="color: var(--text-secondary); margin-top: 5px; display: block;"></small>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="adminWithdrawalAmount">Amount</label>
+                                    <input type="number" id="adminWithdrawalAmount" step="0.01" min="0.01" placeholder="Enter amount" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adminWithdrawalType">Withdrawal Type</label>
+                                    <select id="adminWithdrawalType" required>
+                                        <option value="cash">Cash Withdrawal</option>
+                                        <option value="cheque">Cheque Payment</option>
+                                        <option value="charges">Service Charges</option>
+                                        <option value="penalty">Penalty/Fine</option>
+                                        <option value="adjustment">Balance Adjustment</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adminWithdrawalDescription">Description/Reference</label>
+                                <input type="text" id="adminWithdrawalDescription" placeholder="Enter description or reference number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="adminWithdrawalRemarks">Remarks (Optional)</label>
+                                <textarea id="adminWithdrawalRemarks" rows="3" placeholder="Additional notes"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-danger">⚠️ Process Withdrawal</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>Recent Withdrawals</h3>
+                        <div id="adminRecentWithdrawals" class="transactions-list">
+                            <p class="no-data">No recent withdrawals</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transaction Monitoring -->
+                <section id="admin-transactions" class="content-section" style="display: none;">
+                    <h2>Transaction Monitoring</h2>
+                    
+                    <div class="filters-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="adminTransactionTypeFilter">Type</label>
+                                <select id="adminTransactionTypeFilter">
+                                    <option value="all">All</option>
+                                    <option value="deposit">Deposit</option>
+                                    <option value="withdrawal">Withdrawal</option>
+                                    <option value="transfer">Transfer</option>
+                                    <option value="bill">Bill Payment</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminTransactionCustomerFilter">Customer</label>
+                                <select id="adminTransactionCustomerFilter">
+                                    <option value="all">All Customers</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="adminTransactionDateFrom">From Date</label>
+                                <input type="date" id="adminTransactionDateFrom">
+                            </div>
+                            <div class="form-group">
+                                <label for="adminTransactionDateTo">To Date</label>
+                                <input type="date" id="adminTransactionDateTo">
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button class="btn btn-primary" id="adminFilterTransactions">Filter</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="adminTransactionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Customer</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTransactionsTableBody">
+                                <tr>
+                                    <td colspan="6" class="no-data">No transactions found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Loan Management -->
+                <section id="admin-loans" class="content-section" style="display: none;">
+                    <div class="welcome-section">
+                        <h2>🏦 Loan Management</h2>
+                        <p>Manage loan applications, approvals, and repayments</p>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>📋 Loan Applications</h3>
+                        <div id="adminLoanApplications" class="loans-list">
+                            <p class="no-data">No loan applications</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>💰 Process Loan Repayment</h3>
+                        <form id="adminLoanRepaymentForm" style="margin-top: 20px;">
+                            <div class="form-group">
+                                <label for="repaymentLoanId">Select Loan</label>
+                                <select id="repaymentLoanId" required>
+                                    <option value="">Select Active Loan</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="repaymentAmount">Payment Amount</label>
+                                    <input type="number" id="repaymentAmount" step="0.01" min="0.01" placeholder="Enter amount" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="repaymentType">Payment Type</label>
+                                    <select id="repaymentType" required>
+                                        <option value="emi">Monthly EMI</option>
+                                        <option value="partial">Partial Payment</option>
+                                        <option value="full">Full Settlement</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="repaymentDescription">Description</label>
+                                <input type="text" id="repaymentDescription" placeholder="Payment description" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-success">✅ Process Repayment</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px;">
+                        <h3>📊 Loan Statistics</h3>
+                        <div class="stats-grid" style="margin-top: 20px;">
+                            <div class="stat-card">
+                                <div class="stat-label">Total Loans</div>
+                                <div class="stat-value" id="totalLoansStat">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Active Loans</div>
+                                <div class="stat-value" id="activeLoansStat">0</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Total Disbursed</div>
+                                <div class="stat-value" id="totalDisbursedStat">₹0</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-label">Pending Loans</div>
+                                <div class="stat-value" id="pendingLoansStat">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statement Generation -->
+                <section id="admin-statements" class="content-section" style="display: none;">
+                    <div class="welcome-section">
+                        <h2>📄 Statement Generation</h2>
+                        <p>Generate account statements for customers</p>
+                    </div>
+                    
+                    <div class="form-card">
+                        <h3>Generate Account Statement</h3>
+                        <form id="adminStatementForm">
+                            <div class="form-group">
+                                <label for="statementAccount">Customer Account</label>
+                                <select id="statementAccount" required>
+                                    <option value="">Select Customer Account</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="statementDateFrom">From Date</label>
+                                    <input type="date" id="statementDateFrom" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="statementDateTo">To Date</label>
+                                    <input type="date" id="statementDateTo" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="statementFormat">Statement Format</label>
+                                <select id="statementFormat" required>
+                                    <option value="detailed">Detailed Statement</option>
+                                    <option value="summary">Summary Statement</option>
+                                    <option value="monthly">Monthly Statement</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">📥 Generate Statement</button>
+                        </form>
+                    </div>
+
+                    <div class="dashboard-card" style="margin-top: 30px; display: none;" id="statementPreview">
+                        <h3>Statement Preview</h3>
+                        <div id="statementContent"></div>
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-success" id="downloadStatementBtn">💾 Download PDF</button>
+                            <button class="btn btn-secondary" id="printStatementBtn">🖨️ Print Statement</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports -->
+                <section id="admin-reports" class="content-section" style="display: none;">
+                    <div class="welcome-section">
+                        <h2>📊 Reports & Analytics</h2>
+                        <p>Generate comprehensive reports and analytics</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3>📈 Daily Transaction Report</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px;">Generate daily transaction summary</p>
+                            <button class="btn btn-primary" id="generateDailyReport">Generate</button>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>🏦 Loan Portfolio Report</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px;">View loan portfolio overview</p>
+                            <button class="btn btn-primary" id="generateLoanReport">Generate</button>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>👥 Customer Activity Report</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px;">Analyze customer activity</p>
+                            <button class="btn btn-primary" id="generateActivityReport">Generate</button>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3>💰 Financial Summary</h3>
+                            <p style="color: var(--text-secondary); margin-bottom: 16px;">Overall financial overview</p>
+                            <button class="btn btn-primary" id="generateFinancialReport">Generate</button>
+                        </div>
+                    </div>
+                    
+                    <div id="reportOutput" style="margin-top: 30px;"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
